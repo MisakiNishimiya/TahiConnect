@@ -1,81 +1,73 @@
 #!/bin/bash
 set -e
 
-# Debug: Show what environment variables we have
-echo "=== Environment Variables ==="
-echo "DB_CONNECTION: ${DB_CONNECTION}"
-echo "DB_HOST: ${DB_HOST}"
-echo "DB_DATABASE: ${DB_DATABASE}"
-echo "QUEUE_CONNECTION: ${QUEUE_CONNECTION}"
-echo "============================="
+echo "=== TahiConnect Docker Entrypoint ==="
 
-# Always create/update .env file from environment variables
-echo "Creating/updating .env file from environment variables..."
+# Create writable directory for SQLite database
+echo "Setting up SQLite database directory..."
+mkdir -p /var/www/html/database
+chmod 777 /var/www/html/database
+
+# Create SQLite database file if it doesn't exist
+if [ ! -f /var/www/html/database/database.sqlite ]; then
+    echo "Creating SQLite database file..."
+    touch /var/www/html/database/database.sqlite
+    chmod 666 /var/www/html/database/database.sqlite
+fi
+
+# Create .env file
+echo "Creating .env file..."
 cat > /var/www/html/.env << ENVEOF
-APP_NAME=${APP_NAME:-Laravel}
+APP_NAME=${APP_NAME:-TahiConnect}
 APP_ENV=${APP_ENV:-production}
 APP_KEY=${APP_KEY}
 APP_DEBUG=${APP_DEBUG:-false}
-APP_URL=${APP_URL:-https://tahiconnect.onrender.com}
+APP_URL=https://tahiconnect.onrender.com
 
-DB_CONNECTION=${DB_CONNECTION:-pgsql}
-DB_HOST=${DB_HOST}
-DB_PORT=${DB_PORT}
-DB_DATABASE=${DB_DATABASE}
-DB_USERNAME=${DB_USERNAME}
-DB_PASSWORD=${DB_PASSWORD}
+DB_CONNECTION=sqlite
+DB_DATABASE=/var/www/html/database/database.sqlite
 
-CACHE_STORE=${CACHE_STORE:-database}
-SESSION_DRIVER=${SESSION_DRIVER:-database}
-QUEUE_CONNECTION=${QUEUE_CONNECTION:-database}
+CACHE_STORE=file
+SESSION_DRIVER=file
+QUEUE_CONNECTION=sync
 
-LOG_CHANNEL=${LOG_CHANNEL:-stack}
-LOG_LEVEL=${LOG_LEVEL:-info}
+LOG_CHANNEL=stack
+LOG_LEVEL=info
 
 DECART_API_KEY=${DECART_API_KEY}
-DECART_MODEL=${DECART_MODEL:-lucy-vton-latest}
+DECART_MODEL=lucy-vton-latest
 
-FILESYSTEM_DISK=${FILESYSTEM_DISK:-public}
-ASSET_URL=${ASSET_URL}
+FILESYSTEM_DISK=public
 ENVEOF
-chown www-data:www-data /var/www/html/.env
+
 chmod 644 /var/www/html/.env
+chown www-data:www-data /var/www/html/.env
 
-echo "=== Generated .env file ==="
-cat /var/www/html/.env | grep "DB_"
-echo "============================="
+echo "Database: /var/www/html/database/database.sqlite"
 
-# Create storage directories with correct permissions
+# Create storage directories
+echo "Setting up storage directories..."
 mkdir -p /var/www/html/storage/logs
 mkdir -p /var/www/html/storage/framework/sessions
 mkdir -p /var/www/html/storage/framework/cache
+mkdir -p /var/www/html/storage/framework/views
+mkdir -p /var/www/html/storage/app/public
 chown -R www-data:www-data /var/www/html/storage
 chmod -R 777 /var/www/html/storage
 
-# Ensure laravel.log exists and is writable
+# Ensure log files exist
 touch /var/www/html/storage/logs/laravel.log
-chown www-data:www-data /var/www/html/storage/logs/laravel.log
 chmod 666 /var/www/html/storage/logs/laravel.log
 
+# Run migrations
 echo "Running database migrations..."
-php artisan migrate --force
+php artisan migrate --force || echo "Migration failed, continuing..."
 
-echo "Seeding database with demo data..."
-php artisan db:seed --force
-
-echo "Clearing all caches..."
-rm -f /var/www/html/bootstrap/cache/*.php || true
-php artisan cache:clear
+# Clear caches
+echo "Clearing caches..."
+php artisan config:clear
+php artisan cache:clear  
 php artisan view:clear
 
-echo "Starting Apache..."
-
-# Start queue worker in background
-echo "Starting queue worker..."
-php artisan queue:work --daemon --tries=3 --timeout=90 &
-
-# Monitor logs in background
-tail -f /var/www/html/storage/logs/laravel.log 2>/dev/null &
-tail -f /var/www/html/storage/logs/php-errors.log 2>/dev/null &
-
+echo "=== Starting Apache ==="
 exec apache2-foreground

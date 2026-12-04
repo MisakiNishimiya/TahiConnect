@@ -16,39 +16,16 @@ services:
       - key: DECART_API_KEY
         value: dct_tahiconnect_OYUetBgXpWHfozTJrAYvyctjvIvTLBfWNFVHOyaAZlpSeEQIdOOwSKMzxABLtboi
       - key: DECART_MODEL
-        value: lucy-vton-3.6
-      - key: DB_CONNECTION
-        value: pgsql
-      - key: DB_HOST
-        fromDatabase:
-          name: tahiconnect-db
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: tahiconnect-db
-          property: port
-      - key: DB_DATABASE
-        fromDatabase:
-          name: tahiconnect-db
-          property: database
-      - key: DB_USERNAME
-        fromDatabase:
-          name: tahiconnect-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: tahiconnect-db
-          property: password
+        value: lucy-vton-latest
       - key: SESSION_DRIVER
-        value: database
+        value: file
       - key: CACHE_STORE
-        value: database
+        value: file
       - key: QUEUE_CONNECTION
-        value: database
+        value: sync
       - key: FILESYSTEM_DISK
         value: public
-
-  - type: pgsql
-    name: tahiconnect-db
-    region: ohio
-    ipAllowList: []
+    disk:
+      name: tahiconnect-disk
+      mountPath: /var/www/html/database
+      sizeGB: 1

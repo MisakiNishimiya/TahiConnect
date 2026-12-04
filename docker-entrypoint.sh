@@ -58,6 +58,10 @@ php artisan view:clear
 
 echo "Starting Apache..."
 
+# Start queue worker in background
+echo "Starting queue worker..."
+php artisan queue:work --daemon --tries=3 --timeout=90 &
+
 # Monitor logs in background
 tail -f /var/www/html/storage/logs/laravel.log 2>/dev/null &
 tail -f /var/www/html/storage/logs/php-errors.log 2>/dev/null &

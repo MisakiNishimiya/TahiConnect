@@ -61,13 +61,21 @@ chmod 666 /var/www/html/storage/logs/laravel.log
 
 # Run migrations
 echo "Running database migrations..."
-php artisan migrate --force || echo "Migration failed, continuing..."
+php artisan migrate --force
+
+# Seed database with users and demo data
+echo "Seeding database..."
+php artisan db:seed --force || echo "Seeding failed or already complete"
 
 # Clear caches
 echo "Clearing caches..."
 php artisan config:clear
 php artisan cache:clear  
 php artisan view:clear
+
+echo "=== Database ready ==="
+echo "Database location: /var/www/html/database/database.sqlite"
+ls -lh /var/www/html/database/database.sqlite || echo "Database file not found!"
 
 echo "=== Starting Apache ==="
 exec apache2-foreground

@@ -24,7 +24,8 @@ Route::middleware(['auth'])->prefix('customer')->group(function () {
     Volt::route('/dashboard',     'customer.dashboard')->name('customer.dashboard');
     Volt::route('/appointments',  'customer.appointments')->name('customer.appointments');
     Volt::route('/orders',        'customer.orders')->name('customer.orders');
-    Volt::route('/virtual-tryon', 'customer.virtual-tryon-decart')->name('customer.virtual-tryon');
+    Volt::route('/virtual-tryon', 'customer.virtual-tryon')->name('customer.virtual-tryon');  // Photo upload mode (works without realtime)
+    Volt::route('/virtual-tryon-camera', 'customer.virtual-tryon-decart')->name('customer.virtual-tryon-camera');  // Camera mode (needs Decart realtime)
     Volt::route('/tracking',      'customer.tracking')->name('customer.tracking');
     Volt::route('/payments',      'customer.payments')->name('customer.payments');
     Volt::route('/notifications', 'customer.notifications')->name('customer.notifications');

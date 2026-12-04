@@ -80,6 +80,13 @@ new #[Layout('components.layouts.app')] class extends Component {
             return;
         }
 
+        // Show informative message since virtual try-on API is not configured
+        $this->errorMessage = 'Virtual try-on feature is currently unavailable. The AI processing service needs to be configured. Please contact support or try the camera-based try-on at /customer/virtual-tryon-camera (requires Decart setup).';
+        
+        return;
+
+        // Original code commented out until API is configured
+        /*
         $this->isProcessing = true;
         $this->errorMessage = null;
         $this->processingProgress = 10;
@@ -120,6 +127,7 @@ new #[Layout('components.layouts.app')] class extends Component {
             ]);
             $this->errorMessage = 'Failed to start processing: ' . $e->getMessage();
         }
+        */
     }
 
     public function clearForm(): void

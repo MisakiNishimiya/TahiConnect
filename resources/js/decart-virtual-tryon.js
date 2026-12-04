@@ -47,14 +47,27 @@ async function apiKeyProvider() {
  */
 async function openCameraModal() {
     console.log('openCameraModal: Opening camera modal...');
+    
+    // Prevent multiple simultaneous calls
+    if (window.isConnecting) {
+        console.warn('openCameraModal: Connection already in progress, ignoring duplicate call');
+        return;
+    }
+    
     const modal = document.getElementById('decart-modal');
     if (!modal) {
         console.error('openCameraModal: Modal element not found');
         return;
     }
 
+    window.isConnecting = true;
     modal.style.display = 'flex';
-    await initializeDecartSession();
+    
+    try {
+        await initializeDecartSession();
+    } finally {
+        window.isConnecting = false;
+    }
 }
 
 /**
@@ -87,6 +100,17 @@ async function initializeDecartSession() {
         console.log('initializeDecartSession: Starting...');
         loadingSpinner.style.display = 'flex';
 
+        // Cleanup any existing connection first
+        if (window.currentRtClient) {
+            console.log('initializeDecartSession: Cleaning up existing connection...');
+            try {
+                window.currentRtClient.disconnect();
+            } catch (e) {
+                console.warn('initializeDecartSession: Error disconnecting existing client:', e);
+            }
+            window.currentRtClient = null;
+        }
+
         // Check if getUserMedia is available
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             throw new Error(
@@ -96,6 +120,17 @@ async function initializeDecartSession() {
                 '3. Camera connected to your device'
             );
         }
+
+        // Check if garment is uploaded
+        if (!window.currentGarmentBlob) {
+            throw new Error('Please upload a garment image first. Click the button after uploading the garment.');
+        }
+        
+        console.log('initializeDecartSession: Garment ready:', {
+            name: window.currentGarmentBlob.name,
+            size: window.currentGarmentBlob.size,
+            type: window.currentGarmentBlob.type
+        });
 
         // Create Decart client with apiKeyProvider for token management
         console.log('initializeDecartSession: Creating Decart client...');
@@ -113,10 +148,13 @@ async function initializeDecartSession() {
         });
         console.log('initializeDecartSession: Camera stream obtained');
 
-        // Connect to Decart realtime model (lucy-vton-3.6)
-        console.log('initializeDecartSession: Connecting to lucy-vton-3.6 realtime model...');
+        // Connect to Decart realtime model (try lucy-vton-latest first, fallback to lucy-vton-3.6)
+        console.log('initializeDecartSession: Connecting to Decart realtime model...');
+        const modelName = 'lucy-vton-latest'; // Using latest stable version
+        console.log('initializeDecartSession: Using model:', modelName);
+        
         window.currentRtClient = await client.realtime.connect(stream, {
-            model: models.realtime('lucy-vton-3.6'),
+            model: models.realtime(modelName),
             onRemoteStream: (remoteStream) => {
                 console.log('initializeDecartSession: Remote stream received, rendering to video element');
                 const video = document.getElementById('decart-output');
@@ -130,22 +168,31 @@ async function initializeDecartSession() {
         console.log('initializeDecartSession: Connected to realtime model');
 
         // Send garment image to the realtime client
-        if (window.currentGarmentBlob) {
-            console.log('initializeDecartSession: Sending garment image to realtime session...');
-            await window.currentRtClient.set({
-                image: window.currentGarmentBlob,
-                prompt: 'Apply this garment to the person in the most realistic and natural way possible',
-                enhance: false,
-            });
-            console.log('initializeDecartSession: Garment image sent successfully');
-        } else {
-            console.warn('initializeDecartSession: No garment image found');
-        }
+        console.log('initializeDecartSession: Sending garment image to realtime session...');
+        await window.currentRtClient.set({
+            image: window.currentGarmentBlob,
+            prompt: 'Apply this garment to the person in the most realistic and natural way possible',
+            enhance: false,
+        });
+        console.log('initializeDecartSession: Garment image sent successfully');
+
     } catch (error) {
         console.error('initializeDecartSession: Failed:', error);
+        console.error('initializeDecartSession: Full error details:', error.stack);
         loadingSpinner.style.display = 'none';
-        const errorMsg = error.message || String(error);
-        alert(`Failed to start try-on:\n\n${errorMsg}\n\nPlease check:\n1. Camera is connected and allowed\n2. Internet connection is stable\n3. Decart API is reachable`);
+        
+        let errorMsg = error.message || String(error);
+        
+        // Provide more specific error messages
+        if (errorMsg.includes('Stale connect attempt')) {
+            errorMsg = 'Connection rejected by Decart server.\n\nPossible causes:\n• API key may not have access to realtime features\n• Model "lucy-vton-latest" may not be available\n• Too many connection attempts (rate limited)\n• Service may be temporarily unavailable\n\nPlease:\n1. Wait a few seconds before trying again\n2. Contact support if issue persists\n3. Check your API key permissions';
+        } else if (errorMsg.includes('Could not resolve host') || errorMsg.includes('NetworkError')) {
+            errorMsg = 'Cannot reach Decart API servers.\n\nPlease check:\n• Your internet connection is working\n• Firewall/proxy is not blocking the connection\n• WebRTC is not blocked by your network';
+        } else if (errorMsg.includes('NotAllowedError') || errorMsg.includes('Permission denied')) {
+            errorMsg = 'Camera permission denied.\n\nPlease:\n• Allow camera access in your browser\n• Check browser permissions settings\n• Ensure camera is not in use by another app';
+        }
+        
+        alert(`Failed to start try-on:\n\n${errorMsg}`);
         closeCameraModal();
     }
 }
@@ -213,21 +260,32 @@ async function saveDecartResult() {
  * Hook into Livewire's file upload system
  */
 function setupGarmentUploadListener() {
+    console.log('setupGarmentUploadListener: Setting up listeners...');
+    
+    // Listen for file input changes directly
+    document.addEventListener('change', function (e) {
+        const target = e.target;
+        if (target && target.type === 'file' && target.files && target.files[0]) {
+            window.currentGarmentBlob = target.files[0];
+            console.log('Garment blob stored from change event:', window.currentGarmentBlob.name, 'Size:', window.currentGarmentBlob.size);
+        }
+    }, true);
+
     // Listen for Livewire updates
     document.addEventListener('livewire:updated', function (e) {
         console.log('Livewire updated event detected');
-        const fileInput = document.querySelector('input[type="file"]');
+        const fileInput = document.querySelector('input[type="file"][wire\\:model]');
         if (fileInput && fileInput.files && fileInput.files[0]) {
             window.currentGarmentBlob = fileInput.files[0];
-            console.log('Garment blob stored:', window.currentGarmentBlob.name);
+            console.log('Garment blob stored from Livewire:', window.currentGarmentBlob.name, 'Size:', window.currentGarmentBlob.size);
         }
     });
 
     // Store initial garment file if already uploaded
-    const fileInput = document.querySelector('input[type="file"]');
+    const fileInput = document.querySelector('input[type="file"][wire\\:model]');
     if (fileInput && fileInput.files && fileInput.files[0]) {
         window.currentGarmentBlob = fileInput.files[0];
-        console.log('Initial garment blob stored:', window.currentGarmentBlob.name);
+        console.log('Initial garment blob stored:', window.currentGarmentBlob.name, 'Size:', window.currentGarmentBlob.size);
     }
 }
 

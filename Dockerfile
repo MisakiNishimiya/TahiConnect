@@ -36,6 +36,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader
 
+# Install Node dependencies and build assets
+RUN npm ci && npm run build
+
 # Generate application key
 RUN php artisan key:generate --force || true
 

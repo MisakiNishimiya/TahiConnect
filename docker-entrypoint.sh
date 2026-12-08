@@ -78,7 +78,8 @@ php artisan route:clear
 echo "Optimizing for production..."
 php artisan config:cache
 php artisan route:cache
-php artisan view:cache
+# Skip view:cache as it can fail with error pages during deployment
+# Views will be compiled on-demand which is fine for this app size
 
 echo "=== Database ready ==="
 echo "Database location: /var/www/html/database/database.sqlite"

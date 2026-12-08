@@ -13,10 +13,6 @@ services:
         value: "false"
       - key: APP_KEY
         value: base64:MeRYa0WTKuYyw3nzvnv00ERXaccd9LrQn7eRJYEfWeg=
-      - key: DECART_API_KEY
-        value: dct_tahiconnect_OYUetBgXpWHfozTJrAYvyctjvIvTLBfWNFVHOyaAZlpSeEQIdOOwSKMzxABLtboi
-      - key: DECART_MODEL
-        value: lucy-vton-latest
       - key: SESSION_DRIVER
         value: file
       - key: CACHE_STORE

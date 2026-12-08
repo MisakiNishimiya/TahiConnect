@@ -4,6 +4,19 @@
 <meta name="theme-color" content="#2F5D50" />
 <meta name="csrf-token" content="{{ csrf_token() }}" />
 
+<!-- Content Security Policy for Anywear Widget -->
+<meta http-equiv="Content-Security-Policy" content="
+    default-src 'self'; 
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://anywear.decart.ai https://cdn.jsdelivr.net; 
+    style-src 'self' 'unsafe-inline' https://fonts.bunny.net; 
+    img-src 'self' data: https: blob:; 
+    font-src 'self' https://fonts.bunny.net; 
+    connect-src 'self' https://anywear.decart.ai https://api.decart.ai wss://*.decart.ai; 
+    frame-src 'self' https://anywear.decart.ai; 
+    media-src 'self' blob: https:; 
+    worker-src 'self' blob:;
+">
+
 <title>{{ $title ?? 'TahiConnect' }} — AI-Powered Tailoring</title>
 
 <link rel="preconnect" href="https://fonts.bunny.net">

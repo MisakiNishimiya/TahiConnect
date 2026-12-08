@@ -61,21 +61,21 @@ new #[Layout('components.layouts.app')] class extends Component {
         <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-4" style="font-family: 'Poppins';">Two Ways to Try On</h2>
         
         <!-- Tabs -->
-        <div class="flex gap-2 mb-6 border-b border-zinc-200 dark:border-zinc-700" x-data="{ tab: 'sample' }">
-            <button @click="tab = 'sample'" 
-                    :class="tab === 'sample' ? 'border-primary-500 text-primary-600 dark:text-primary-400' : 'border-transparent text-zinc-600 dark:text-zinc-400'"
-                    class="px-4 py-2 font-semibold border-b-2 transition-colors">
+        <div class="flex gap-2 mb-6 border-b border-zinc-200 dark:border-zinc-700">
+            <button onclick="switchTab('sample')" 
+                    id="tab-sample"
+                    class="tab-button px-4 py-2 font-semibold border-b-2 transition-colors border-primary-500 text-primary-600 dark:text-primary-400">
                 📸 Use Sample Garments
             </button>
-            <button @click="tab = 'upload'" 
-                    :class="tab === 'upload' ? 'border-primary-500 text-primary-600 dark:text-primary-400' : 'border-transparent text-zinc-600 dark:text-zinc-400'"
-                    class="px-4 py-2 font-semibold border-b-2 transition-colors">
+            <button onclick="switchTab('upload')" 
+                    id="tab-upload"
+                    class="tab-button px-4 py-2 font-semibold border-b-2 transition-colors border-transparent text-zinc-600 dark:text-zinc-400">
                 📤 Upload Your Own
             </button>
         </div>
 
         <!-- Sample Garments Instructions -->
-        <div x-show="tab === 'sample'" x-transition class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div id="content-sample" class="tab-content grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="text-center">
                 <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
                     <span class="text-xl font-bold text-primary-600 dark:text-primary-400">1</span>
@@ -100,7 +100,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         </div>
 
         <!-- Upload Your Own Instructions -->
-        <div x-show="tab === 'upload'" x-transition class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div id="content-upload" class="tab-content hidden grid-cols-1 md:grid-cols-3 gap-6">
             <div class="text-center">
                 <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
                     <span class="text-xl font-bold text-emerald-600 dark:text-emerald-400">1</span>
@@ -342,11 +342,29 @@ new #[Layout('components.layouts.app')] class extends Component {
     </div>
 </div>
 
-<!-- Anywear Virtual Try-On Widget -->
-<script src="https://anywear.decart.ai/widget/latest/anywear.js?domain={{ parse_url(config('app.url'), PHP_URL_HOST) }}" async></script>
-
 <!-- Custom Garment Upload Handler -->
 <script>
+// Tab switching functionality
+function switchTab(tabName) {
+    // Update buttons
+    document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.remove('border-primary-500', 'text-primary-600', 'dark:text-primary-400');
+        btn.classList.add('border-transparent', 'text-zinc-600', 'dark:text-zinc-400');
+    });
+    
+    document.getElementById('tab-' + tabName).classList.remove('border-transparent', 'text-zinc-600', 'dark:text-zinc-400');
+    document.getElementById('tab-' + tabName).classList.add('border-primary-500', 'text-primary-600', 'dark:text-primary-400');
+    
+    // Update content
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+    });
+    
+    const activeContent = document.getElementById('content-' + tabName);
+    activeContent.classList.remove('hidden');
+    activeContent.classList.add('grid');
+}
+
 // Drag and drop support
 document.addEventListener('DOMContentLoaded', function() {
     const uploadLabel = document.getElementById('upload-label');
@@ -483,3 +501,6 @@ function showNotification(message, type = 'info') {
     }, 3000);
 }
 </script>
+
+<!-- Anywear Virtual Try-On Widget -->
+<script src="https://anywear.decart.ai/widget/latest/anywear.js?domain=tahiconnect.onrender.com" async defer></script>>

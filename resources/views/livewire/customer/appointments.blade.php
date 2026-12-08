@@ -93,58 +93,50 @@ new #[Layout('components.layouts.app')] class extends Component {
         />
     @endif
 
-    <!-- Tab Navigation -->
-    <div class="tc-card !p-0 overflow-hidden">
-        <div class="flex border-b border-zinc-100 dark:border-zinc-700">
-            <button 
-                wire:click="$set('activeTab', 'upcoming')"
-                class="flex-1 px-6 py-4 text-sm font-medium transition-all duration-300 relative {{ $activeTab === 'upcoming' ? 'text-primary-600 dark:text-primary-400 bg-white dark:bg-zinc-800' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }}"
-            >
-                <span class="flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    Upcoming
-                    <span class="ml-1 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'upcoming' ? 'bg-primary-200 dark:bg-primary-800 text-primary-800 dark:text-primary-200' : 'bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400' }}">
-                        {{ $appointmentCounts['upcoming'] }}
-                    </span>
+    <!-- Tab Navigation (Segmented Control Style) -->
+    <div class="inline-flex items-center p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl gap-1 max-w-md">
+        <button 
+            wire:click="$set('activeTab', 'upcoming')"
+            class="flex-1 px-6 py-3 text-sm font-medium transition-all duration-300 rounded-lg {{ $activeTab === 'upcoming' ? 'text-primary-600 dark:text-primary-400 bg-white dark:bg-zinc-700 shadow-sm' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200' }}"
+        >
+            <span class="flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Upcoming
+                <span class="ml-1 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'upcoming' ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400' : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400' }}">
+                    {{ $appointmentCounts['upcoming'] }}
                 </span>
-                @if($activeTab === 'upcoming')
-                    <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500"></div>
-                @endif
-            </button>
-            
-            <button 
-                wire:click="$set('activeTab', 'past')"
-                class="flex-1 px-6 py-4 text-sm font-medium transition-all duration-300 relative {{ $activeTab === 'past' ? 'text-primary-600 dark:text-primary-400 bg-white dark:bg-zinc-800' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }}"
-            >
-                <span class="flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    History
-                    <span class="ml-1 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'past' ? 'bg-primary-200 dark:bg-primary-800 text-primary-800 dark:text-primary-200' : 'bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400' }}">
-                        {{ $appointmentCounts['past'] }}
-                    </span>
+            </span>
+        </button>
+        
+        <button 
+            wire:click="$set('activeTab', 'past')"
+            class="flex-1 px-6 py-3 text-sm font-medium transition-all duration-300 rounded-lg {{ $activeTab === 'past' ? 'text-primary-600 dark:text-primary-400 bg-white dark:bg-zinc-700 shadow-sm' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200' }}"
+        >
+            <span class="flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                History
+                <span class="ml-1 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'past' ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400' : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400' }}">
+                    {{ $appointmentCounts['past'] }}
                 </span>
-                @if($activeTab === 'past')
-                    <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500"></div>
-                @endif
-            </button>
-        </div>
+            </span>
+        </button>
     </div>
 
     <!-- Upcoming Appointments -->
     @if($activeTab === 'upcoming')
         <div class="space-y-4">
             @forelse($upcomingAppointments as $appt)
-                <div class="tc-card hover-lift interactive-card group animate-fade-in-up" style="--stagger-index: {{ $loop->index }}">
+                <div class="tc-card hover-lift interactive-card group animate-fade-in-up max-w-5xl" style="--stagger-index: {{ $loop->index }}">
                     <!-- Mobile-First Layout -->
-                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
-                        <!-- Date Badge & Shop Info -->
-                        <div class="flex items-start gap-4 flex-1">
+                    <div class="flex flex-col lg:flex-row lg:items-start gap-6">
+                        <!-- Left: Date Badge & Appointment Details -->
+                        <div class="flex items-start gap-4 flex-1 min-w-0">
                             <!-- Enhanced Date Badge -->
-                            <div class="relative">
+                            <div class="relative shrink-0">
                                 <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 flex flex-col items-center justify-center border border-primary-200 dark:border-primary-800 shadow-sm">
                                     <span class="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wide">{{ $appt->date->format('M') }}</span>
                                     <span class="text-xl font-bold text-primary-700 dark:text-primary-300 leading-none">{{ $appt->date->format('d') }}</span>
@@ -158,31 +150,11 @@ new #[Layout('components.layouts.app')] class extends Component {
 
                             <!-- Appointment Details -->
                             <div class="flex-1 min-w-0">
-                                <div class="mb-2">
+                                <div class="mb-3">
                                     <h3 class="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors" style="font-family: 'Poppins';">
                                         {{ $appt->type_label }}
                                     </h3>
                                     <p class="text-sm text-zinc-500 mt-0.5">{{ $appt->shop?->name ?? 'Unknown Shop' }}</p>
-                                </div>
-                                
-                                <!-- DateTime -->
-                                <div class="space-y-2 mb-3">
-                                    <div class="flex items-center gap-2 text-sm">
-                                        <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                        </svg>
-                                        <span class="font-medium text-zinc-700 dark:text-zinc-300">
-                                            {{ $appt->date->format('l, F j, Y') }}
-                                        </span>
-                                    </div>
-                                    <div class="flex items-center gap-2 text-sm">
-                                        <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                        <span class="font-medium text-zinc-700 dark:text-zinc-300">
-                                            {{ \Carbon\Carbon::parse($appt->time)->format('g:i A') }}
-                                        </span>
-                                    </div>
                                 </div>
 
                                 <!-- Time Until Appointment -->
@@ -190,8 +162,8 @@ new #[Layout('components.layouts.app')] class extends Component {
                                     $appointmentDateTime = \Carbon\Carbon::parse($appt->date->format('Y-m-d') . ' ' . $appt->time);
                                     $timeUntil = now()->diffForHumans($appointmentDateTime);
                                 @endphp
-                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium {{ $appt->date->isToday() ? 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400' : ($appt->date->isTomorrow() ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400' : 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400') }}">
-                                    <div class="w-2 h-2 rounded-full {{ $appt->date->isToday() ? 'bg-red-400' : ($appt->date->isTomorrow() ? 'bg-amber-400' : 'bg-blue-400') }} {{ $appt->date->isToday() || $appt->date->isTomorrow() ? 'animate-pulse' : '' }}"></div>
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300">
+                                    <div class="w-2 h-2 rounded-full bg-zinc-400"></div>
                                     @if($appointmentDateTime->isPast())
                                         Overdue
                                     @else
@@ -216,8 +188,28 @@ new #[Layout('components.layouts.app')] class extends Component {
                             </div>
                         </div>
 
-                        <!-- Actions -->
-                        <div class="flex flex-col gap-2 items-end">
+                        <!-- Middle: Date & Time Column -->
+                        <div class="flex flex-col gap-2 shrink-0">
+                            <div class="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
+                                <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="font-medium whitespace-nowrap">
+                                    {{ $appt->date->format('M d, Y') }}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
+                                <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="font-medium whitespace-nowrap">
+                                    {{ \Carbon\Carbon::parse($appt->time)->format('g:i A') }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Right: Status & Actions -->
+                        <div class="flex flex-col gap-2 items-end shrink-0">
                             <span class="tc-badge tc-badge-{{ $appt->status }}">
                                 {{ ucfirst($appt->status) }}
                             </span>
@@ -225,7 +217,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                 @if($appt->status !== 'cancelled')
                                     <button 
                                         wire:click="confirmCancel({{ $appt->id }})"
-                                        class="px-4 py-2 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors click-feedback flex items-center justify-center gap-2"
+                                        class="px-4 py-2 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors click-feedback flex items-center justify-center gap-2 whitespace-nowrap"
                                     >
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -234,7 +226,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                                     </button>
                                 @endif
                                 
-                                <button class="px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors click-feedback flex items-center justify-center gap-2">
+                                <button class="px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors click-feedback flex items-center justify-center gap-2 whitespace-nowrap">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                     </svg>
@@ -266,7 +258,7 @@ new #[Layout('components.layouts.app')] class extends Component {
     @if($activeTab === 'past')
         <div class="space-y-3">
             @forelse($pastAppointments as $appt)
-                <div class="tc-card !p-4 hover-lift animate-fade-in-up opacity-75 hover:opacity-100 transition-all duration-300" style="--stagger-index: {{ $loop->index }}">
+                <div class="tc-card !p-4 hover-lift animate-fade-in-up opacity-75 hover:opacity-100 transition-all duration-300 max-w-5xl" style="--stagger-index: {{ $loop->index }}">
                     <div class="flex items-center gap-4">
                         <!-- Compact Date -->
                         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-700 dark:to-zinc-600 flex flex-col items-center justify-center border border-zinc-200 dark:border-zinc-600 shrink-0">
@@ -278,7 +270,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between">
                                 <h4 class="font-semibold text-zinc-900 dark:text-white truncate">
-                                    {{ $appt->shop?->name ?? 'Unknown Shop' }}
+                                    {{ $appt->type_label }}
                                 </h4>
                                 <span class="tc-badge tc-badge-{{ $appt->status }} ml-2 shrink-0">
                                     {{ ucfirst($appt->status) }}
@@ -287,7 +279,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                             <div class="flex items-center gap-4 mt-1 text-sm text-zinc-500">
                                 <span>{{ $appt->date->format('M d, Y') }}</span>
                                 <span>{{ \Carbon\Carbon::parse($appt->time)->format('g:i A') }}</span>
-                                <span>{{ $appt->type_label }}</span>
+                                <span>{{ $appt->shop?->name ?? 'Unknown Shop' }}</span>
                             </div>
                         </div>
 

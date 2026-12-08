@@ -24,28 +24,54 @@ new #[Layout('components.layouts.app')] class extends Component {
                     </div>
                 </div>
                 
-                <!-- Anywear Widget Notice -->
-                <div class="mt-4 p-4 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+                <!-- Activation Status Notice -->
+                <div class="mt-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border-2 border-blue-300 dark:border-blue-700 rounded-xl">
                     <div class="flex items-start gap-3">
-                        <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        <svg class="w-6 h-6 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                         <div class="flex-1">
-                            <h3 class="text-sm font-semibold text-amber-900 dark:text-amber-100">⚙️ Widget Activation Required</h3>
-                            <p class="text-xs text-amber-700 dark:text-amber-300 mt-1">The Anywear widget needs domain registration to work. Until activated, use the Chrome Extension for testing:</p>
-                            <div class="mt-3 space-y-2">
+                            <h3 class="text-base font-bold text-blue-900 dark:text-blue-100">⏳ Activation In Progress!</h3>
+                            <p class="text-sm text-blue-700 dark:text-blue-300 mt-1">Your domain has been registered with Anywear. The widget will activate automatically within 24-48 hours.</p>
+                            
+                            <div class="mt-3 p-3 bg-white/60 dark:bg-blue-900/30 rounded-lg border border-blue-200 dark:border-blue-800">
+                                <p class="text-xs font-semibold text-blue-900 dark:text-blue-100 mb-2">📧 Watch for activation email:</p>
+                                <ul class="text-xs text-blue-700 dark:text-blue-300 space-y-1">
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                        Subject: "Your Anywear Widget is Live!"
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                        From: @anywear.decart.ai or @decart.ai
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                        Includes: Dashboard access link
+                                    </li>
+                                </ul>
+                                <p class="text-xs text-blue-600 dark:text-blue-400 mt-2 italic">💡 Check spam folder if you don't see it!</p>
+                            </div>
+                            
+                            <div class="mt-3 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <p class="text-xs font-semibold text-green-700 dark:text-green-300">Widget script already installed - no code changes needed!</p>
+                            </div>
+                            
+                            <!-- Test Now Option -->
+                            <div class="mt-3 pt-3 border-t border-blue-200 dark:border-blue-800">
+                                <p class="text-xs font-semibold text-blue-800 dark:text-blue-200 mb-2">🧪 Want to test the experience now?</p>
                                 <a href="https://chromewebstore.google.com/detail/anywear-live-virtual-try/hijnklblgecbdlhjiofhlhjpndpifejh" 
                                    target="_blank"
-                                   class="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition-colors">
+                                   class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors">
                                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                                     </svg>
-                                    Install Chrome Extension (Free)
+                                    Test with Chrome Extension (Instant)
                                 </a>
-                                <div class="text-xs text-amber-600 dark:text-amber-400">
-                                    <strong>To activate widget on site:</strong> Register at 
-                                    <a href="https://anywear.decart.ai/install" target="_blank" class="underline hover:text-amber-800">anywear.decart.ai/install</a>
-                                </div>
+                                <p class="text-xs text-blue-600 dark:text-blue-400 mt-2">Extension lets you test immediately while waiting for full activation</p>
                             </div>
                         </div>
                     </div>
@@ -518,6 +544,69 @@ function showNotification(message, type = 'info') {
 
 <!-- Anywear Virtual Try-On Widget -->
 <script>
+// Widget activation status checker
+let checkCount = 0;
+const maxChecks = 10;
+
+function checkWidgetStatus() {
+    checkCount++;
+    
+    // Check if Anywear widget has loaded
+    const hasAnywearButtons = document.querySelectorAll('[data-anywear-tryon], .anywear-button').length > 0;
+    const hasAnywearScript = typeof window.Anywear !== 'undefined';
+    
+    if (hasAnywearButtons || hasAnywearScript) {
+        // Widget is active!
+        showActivationSuccess();
+        return;
+    }
+    
+    // Keep checking for 50 seconds (every 5 seconds)
+    if (checkCount < maxChecks) {
+        setTimeout(checkWidgetStatus, 5000);
+    }
+}
+
+function showActivationSuccess() {
+    const notice = document.createElement('div');
+    notice.className = 'fixed top-4 right-4 max-w-md p-4 bg-green-50 dark:bg-green-900/20 border-2 border-green-300 dark:border-green-700 rounded-xl shadow-2xl z-50 animate-bounce';
+    notice.innerHTML = `
+        <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-green-600 dark:text-green-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+                <h3 class="text-sm font-bold text-green-900 dark:text-green-100">🎉 Widget Activated!</h3>
+                <p class="text-xs text-green-700 dark:text-green-300 mt-1">Hover over garments to see the "Try On" button!</p>
+                <button onclick="this.parentElement.parentElement.parentElement.remove()" class="mt-2 text-xs text-green-600 hover:text-green-800 dark:text-green-400 dark:hover:text-green-200 underline">
+                    Got it!
+                </button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(notice);
+    
+    // Remove bounce animation after 2 seconds
+    setTimeout(() => {
+        notice.classList.remove('animate-bounce');
+    }, 2000);
+    
+    // Auto-remove after 10 seconds
+    setTimeout(() => {
+        notice.style.opacity = '0';
+        notice.style.transition = 'opacity 0.5s';
+        setTimeout(() => notice.remove(), 500);
+    }, 10000);
+}
+
+// Start checking 10 seconds after page load
+window.addEventListener('load', function() {
+    setTimeout(checkWidgetStatus, 10000);
+});
+</script>
+
+<!-- Widget loading detection -->
+<script>
 // Check if Anywear widget loads successfully
 window.addEventListener('load', function() {
     setTimeout(function() {
@@ -536,8 +625,8 @@ window.addEventListener('load', function() {
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                     </svg>
                     <div>
-                        <h3 class="text-sm font-semibold text-yellow-900 dark:text-yellow-100">Widget Loading Issue</h3>
-                        <p class="text-xs text-yellow-700 dark:text-yellow-300 mt-1">The Try-On widget is taking longer than usual. Try refreshing the page or disabling ad blockers.</p>
+                        <h3 class="text-sm font-semibold text-yellow-900 dark:text-yellow-100">Widget Loading</h3>
+                        <p class="text-xs text-yellow-700 dark:text-yellow-300 mt-1">The Try-On widget is still loading or pending activation. Check back later or try refreshing.</p>
                         <button onclick="location.reload()" class="mt-2 text-xs font-semibold text-yellow-600 dark:text-yellow-400 hover:underline">Refresh Page</button>
                     </div>
                 </div>

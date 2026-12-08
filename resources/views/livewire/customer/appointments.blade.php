@@ -140,122 +140,124 @@ new #[Layout('components.layouts.app')] class extends Component {
             @forelse($upcomingAppointments as $appt)
                 <div class="tc-card hover-lift interactive-card group animate-fade-in-up" style="--stagger-index: {{ $loop->index }}">
                     <!-- Full-Width Layout -->
-                    <div class="flex flex-col lg:flex-row lg:items-start gap-4">
-                        <!-- Left: Date Badge & All Appointment Details -->
-                        <div class="flex items-start gap-4 flex-1 min-w-0">
-                            <!-- Enhanced Date Badge -->
-                            <div class="relative shrink-0">
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 flex flex-col items-center justify-center border border-primary-200 dark:border-primary-800 shadow-sm">
-                                    <span class="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wide">{{ $appt->date->format('M') }}</span>
-                                    <span class="text-xl font-bold text-primary-700 dark:text-primary-300 leading-none">{{ $appt->date->format('d') }}</span>
-                                </div>
-                                @if($appt->date->isToday())
-                                    <div class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                                @elseif($appt->date->isTomorrow())
-                                    <div class="absolute -top-1 -right-1 w-3 h-3 bg-amber-500 rounded-full animate-pulse"></div>
-                                @endif
-                            </div>
-
-                            <!-- Appointment Details -->
-                            <div class="flex-1 min-w-0">
-                                <div class="mb-3">
-                                    <h3 class="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors" style="font-family: 'Poppins';">
-                                        {{ $appt->type_label }}
-                                    </h3>
-                                    <p class="text-sm text-zinc-500 mt-0.5">{{ $appt->shop?->name ?? 'Unknown Shop' }}</p>
-                                </div>
-
-                                <!-- Date & Time (Stacked Vertically) -->
-                                <div class="space-y-2 mb-3">
-                                    <div class="flex items-center gap-2 text-sm">
-                                        <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                        </svg>
-                                        <span class="font-medium text-zinc-700 dark:text-zinc-300">
-                                            {{ $appt->date->format('l, F j, Y') }}
-                                        </span>
+                    <div class="flex flex-col gap-4">
+                        <div class="flex flex-col lg:flex-row lg:items-start gap-4">
+                            <!-- Left: Date Badge & All Appointment Details -->
+                            <div class="flex items-start gap-4 flex-1 min-w-0">
+                                <!-- Enhanced Date Badge -->
+                                <div class="relative shrink-0">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 flex flex-col items-center justify-center border border-primary-200 dark:border-primary-800 shadow-sm">
+                                        <span class="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wide">{{ $appt->date->format('M') }}</span>
+                                        <span class="text-xl font-bold text-primary-700 dark:text-primary-300 leading-none">{{ $appt->date->format('d') }}</span>
                                     </div>
-                                    <div class="flex items-center gap-2 text-sm">
-                                        <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                        <span class="font-medium text-zinc-700 dark:text-zinc-300">
-                                            {{ \Carbon\Carbon::parse($appt->time)->format('g:i A') }}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <!-- Time Until Appointment (Neutral Gray) -->
-                                @php
-                                    $appointmentDateTime = \Carbon\Carbon::parse($appt->date->format('Y-m-d') . ' ' . $appt->time);
-                                    $timeUntil = now()->diffForHumans($appointmentDateTime);
-                                @endphp
-                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300">
-                                    <div class="w-2 h-2 rounded-full bg-zinc-400"></div>
-                                    @if($appointmentDateTime->isPast())
-                                        Overdue
-                                    @else
-                                        {{ $timeUntil }}
+                                    @if($appt->date->isToday())
+                                        <div class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                                    @elseif($appt->date->isTomorrow())
+                                        <div class="absolute -top-1 -right-1 w-3 h-3 bg-amber-500 rounded-full animate-pulse"></div>
                                     @endif
                                 </div>
 
-                                <!-- Notes -->
-                                @if($appt->notes)
-                                    <div class="mt-4 p-3 bg-gradient-to-r from-zinc-50 to-zinc-100 dark:from-zinc-800/50 dark:to-zinc-700/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
-                                        <div class="flex items-start gap-2">
-                                            <svg class="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                                <!-- Appointment Details -->
+                                <div class="flex-1 min-w-0">
+                                    <div class="mb-3">
+                                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors" style="font-family: 'Poppins';">
+                                            {{ $appt->type_label }}
+                                        </h3>
+                                        <p class="text-sm text-zinc-500 mt-0.5">{{ $appt->shop?->name ?? 'Unknown Shop' }}</p>
+                                    </div>
+
+                                    <!-- Date & Time (Stacked Vertically) -->
+                                    <div class="space-y-2 mb-3">
+                                        <div class="flex items-center gap-2 text-sm">
+                                            <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                             </svg>
-                                            <div>
-                                                <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Notes:</span>
-                                                <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-1">{{ $appt->notes }}</p>
-                                            </div>
+                                            <span class="font-medium text-zinc-700 dark:text-zinc-300">
+                                                {{ $appt->date->format('l, F j, Y') }}
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center gap-2 text-sm">
+                                            <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            <span class="font-medium text-zinc-700 dark:text-zinc-300">
+                                                {{ \Carbon\Carbon::parse($appt->time)->format('g:i A') }}
+                                            </span>
                                         </div>
                                     </div>
-                                @endif
+
+                                    <!-- Time Until Appointment (Neutral Gray) -->
+                                    @php
+                                        $appointmentDateTime = \Carbon\Carbon::parse($appt->date->format('Y-m-d') . ' ' . $appt->time);
+                                        $timeUntil = now()->diffForHumans($appointmentDateTime);
+                                    @endphp
+                                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300">
+                                        <div class="w-2 h-2 rounded-full bg-zinc-400"></div>
+                                        @if($appointmentDateTime->isPast())
+                                            Overdue
+                                        @else
+                                            {{ $timeUntil }}
+                                        @endif
+                                    </div>
+
+                                    <!-- Notes -->
+                                    @if($appt->notes)
+                                        <div class="mt-4 p-3 bg-gradient-to-r from-zinc-50 to-zinc-100 dark:from-zinc-800/50 dark:to-zinc-700/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                                            <div class="flex items-start gap-2">
+                                                <svg class="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                                                </svg>
+                                                <div>
+                                                    <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Notes:</span>
+                                                    <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-1">{{ $appt->notes }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <!-- Right: Status Indicator Only -->
+                            <div class="flex items-start justify-end shrink-0">
+                                <!-- Status Indicator (Clean Text Style) -->
+                                <div class="flex items-center gap-2">
+                                    @php
+                                        $statusColors = [
+                                            'pending' => ['dot' => 'bg-amber-500', 'text' => 'text-amber-700 dark:text-amber-600'],
+                                            'confirmed' => ['dot' => 'bg-blue-500', 'text' => 'text-blue-700 dark:text-blue-600'],
+                                            'completed' => ['dot' => 'bg-emerald-500', 'text' => 'text-emerald-700 dark:text-emerald-600'],
+                                            'cancelled' => ['dot' => 'bg-red-500', 'text' => 'text-red-700 dark:text-red-600'],
+                                        ];
+                                        $colors = $statusColors[$appt->status] ?? ['dot' => 'bg-zinc-500', 'text' => 'text-zinc-700 dark:text-zinc-600'];
+                                    @endphp
+                                    <div class="w-2 h-2 rounded-full {{ $colors['dot'] }}"></div>
+                                    <span class="text-sm font-medium {{ $colors['text'] }}">{{ ucfirst($appt->status) }}</span>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Right: Status & Actions -->
-                        <div class="flex flex-col gap-3 items-end shrink-0 min-w-[200px]">
-                            <!-- Status Indicator (Clean Text Style) -->
-                            <div class="flex items-center gap-2">
-                                @php
-                                    $statusColors = [
-                                        'pending' => ['dot' => 'bg-amber-500', 'text' => 'text-amber-700 dark:text-amber-600'],
-                                        'confirmed' => ['dot' => 'bg-blue-500', 'text' => 'text-blue-700 dark:text-blue-600'],
-                                        'completed' => ['dot' => 'bg-emerald-500', 'text' => 'text-emerald-700 dark:text-emerald-600'],
-                                        'cancelled' => ['dot' => 'bg-red-500', 'text' => 'text-red-700 dark:text-red-600'],
-                                    ];
-                                    $colors = $statusColors[$appt->status] ?? ['dot' => 'bg-zinc-500', 'text' => 'text-zinc-700 dark:text-zinc-600'];
-                                @endphp
-                                <div class="w-2 h-2 rounded-full {{ $colors['dot'] }}"></div>
-                                <span class="text-sm font-medium {{ $colors['text'] }}">{{ ucfirst($appt->status) }}</span>
-                            </div>
-                            
-                            <!-- Action Buttons (Horizontal Row) -->
-                            <div class="grid grid-cols-2 gap-3 w-full">
-                                @if($appt->status !== 'cancelled')
-                                    <!-- Cancel Button (Secondary) -->
-                                    <button 
-                                        wire:click="confirmCancel({{ $appt->id }})"
-                                        class="px-4 py-2.5 text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-all duration-200 click-feedback flex items-center justify-center gap-2"
-                                    >
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                                        </svg>
-                                        <span>Cancel</span>
-                                    </button>
-                                @endif
-                                
-                                <!-- Reschedule Button (Primary) -->
-                                <button class="px-4 py-2.5 text-sm font-medium text-white bg-[#1E463B] rounded-lg hover:bg-[#163528] transition-all duration-200 click-feedback flex items-center justify-center gap-2 shadow-sm {{ $appt->status === 'cancelled' ? 'col-span-2' : '' }}">
+                        <!-- Bottom: Action Buttons -->
+                        <div class="flex items-center justify-end gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-700">
+                            @if($appt->status !== 'cancelled')
+                                <!-- Cancel Button (Secondary) -->
+                                <button 
+                                    wire:click="confirmCancel({{ $appt->id }})"
+                                    class="px-6 py-2.5 text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-all duration-200 click-feedback flex items-center justify-center gap-2"
+                                >
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                                     </svg>
-                                    <span>Reschedule</span>
+                                    <span>Cancel</span>
                                 </button>
-                            </div>
+                            @endif
+                            
+                            <!-- Reschedule Button (Primary) -->
+                            <button class="px-6 py-2.5 text-sm font-medium text-white bg-[#1E463B] rounded-lg hover:bg-[#163528] transition-all duration-200 click-feedback flex items-center justify-center gap-2 shadow-sm">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Reschedule</span>
+                            </button>
                         </div>
                     </div>
                 </div>

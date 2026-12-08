@@ -22,45 +22,7 @@ class DecartVirtualTryOnService
     }
 
     /**
-     * Create a short-lived client token for secure browser connection
-     * Tokens expire in 60 seconds and are used to connect to the realtime model
-     *
-     * @return array { apiKey: string, expiresAt: string }
-     */
-    public function createClientToken(): array
-    {
-        try {
-            Log::info('Creating Decart client token');
-
-            $response = Http::withHeaders([
-                'x-api-key' => $this->apiKey,
-                'Content-Type' => 'application/json',
-            ])->send('POST', 'https://api.decart.ai/v1/client/tokens', [
-                'body' => json_encode(null)
-            ]);
-
-            if (!$response->successful()) {
-                throw new Exception("Token creation failed: {$response->body()}");
-            }
-
-            $data = $response->json();
-            Log::info('Client token created successfully', [
-                'expires_at' => $data['expiresAt'] ?? null,
-            ]);
-
-            return [
-                'clientToken' => $data['apiKey'],
-                'expiresAt' => $data['expiresAt'],
-            ];
-        } catch (Exception $e) {
-            Log::error('Failed to create client token', ['error' => $e->getMessage()]);
-            throw $e;
-        }
-    }
-
-    /**
-     * Generate a try-on image using batch API (for static photo uploads)
-     * This is useful if you want to support photo upload mode in addition to realtime
+     * Generate a try-on image using Decart batch API
      *
      * @param string $personImageBase64 Person image in base64
      * @param string $garmentImageBase64 Garment image in base64

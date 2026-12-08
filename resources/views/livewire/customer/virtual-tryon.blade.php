@@ -33,6 +33,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                         <div>
                             <h3 class="text-sm font-semibold text-blue-900 dark:text-blue-100">📸 Real-Time Camera Try-On</h3>
                             <p class="text-xs text-blue-700 dark:text-blue-300 mt-1">Try any garment below OR upload your own design! Just hover over any image and click <strong>"Try On"</strong> to see it on yourself in live video.</p>
+                            <p class="text-xs text-blue-600 dark:text-blue-400 mt-2 italic">💡 Note: The Try-On button appears on hover. If you don't see it, the widget may still be loading or requires a page refresh.</p>
                         </div>
                     </div>
                 </div>
@@ -503,4 +504,37 @@ function showNotification(message, type = 'info') {
 </script>
 
 <!-- Anywear Virtual Try-On Widget -->
+<script>
+// Check if Anywear widget loads successfully
+window.addEventListener('load', function() {
+    setTimeout(function() {
+        // Check if Anywear script loaded
+        const anywearLoaded = typeof window.Anywear !== 'undefined' || document.querySelector('[data-anywear]');
+        
+        if (!anywearLoaded) {
+            console.warn('Anywear widget may not have loaded. This could be due to network issues or ad blockers.');
+            
+            // Show fallback message
+            const notice = document.createElement('div');
+            notice.className = 'fixed bottom-4 right-4 max-w-sm p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl shadow-lg z-50';
+            notice.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-yellow-600 dark:text-yellow-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    <div>
+                        <h3 class="text-sm font-semibold text-yellow-900 dark:text-yellow-100">Widget Loading Issue</h3>
+                        <p class="text-xs text-yellow-700 dark:text-yellow-300 mt-1">The Try-On widget is taking longer than usual. Try refreshing the page or disabling ad blockers.</p>
+                        <button onclick="location.reload()" class="mt-2 text-xs font-semibold text-yellow-600 dark:text-yellow-400 hover:underline">Refresh Page</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notice);
+            
+            // Auto-remove after 10 seconds
+            setTimeout(() => notice.remove(), 10000);
+        }
+    }, 5000); // Check after 5 seconds
+});
+</script>
 <script src="https://anywear.decart.ai/widget/latest/anywear.js?domain=tahiconnect.onrender.com" async defer></script>>

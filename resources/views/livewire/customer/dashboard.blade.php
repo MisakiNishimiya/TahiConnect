@@ -77,7 +77,7 @@ new #[Layout('components.layouts.app')] class extends Component {
     </div>
 
     <!-- Quick Actions -->
-    <div class="tc-card">
+    <div class="tc-card shadow-md border-zinc-200 dark:border-zinc-700">
         <div class="flex items-center justify-between mb-6">
             <h2 class="text-lg font-semibold text-zinc-900 dark:text-white" style="font-family: 'Poppins';">Quick Actions</h2>
             <p class="text-sm text-zinc-500">Your tailoring journey</p>
@@ -87,12 +87,12 @@ new #[Layout('components.layouts.app')] class extends Component {
             <!-- Browse Catalog -->
             <div class="flex flex-col items-center text-center group">
                 <a href="{{ route('customer.catalog') }}" wire:navigate class="flex flex-col items-center gap-3 w-full">
-                    <div class="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-800 flex items-center justify-center group-hover:border-blue-400 group-hover:bg-blue-100 transition-colors">
-                        <svg class="w-7 h-7 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 border-2 border-blue-300 dark:border-blue-700 flex items-center justify-center group-hover:border-blue-500 group-hover:bg-blue-200 dark:group-hover:bg-blue-900/50 transition-all duration-300 group-hover:scale-105">
+                        <svg class="w-7 h-7 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                         </svg>
                     </div>
-                    <span class="w-full py-2 px-3 text-sm font-medium text-blue-600 bg-blue-50 dark:bg-blue-900/20 rounded-lg group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30 transition-colors">
+                    <span class="w-full py-2.5 px-3 text-sm font-semibold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-lg group-hover:bg-blue-200 dark:group-hover:bg-blue-900/50 group-hover:border-blue-400 transition-all duration-300">
                         Our Catalog
                     </span>
                 </a>
@@ -101,27 +101,27 @@ new #[Layout('components.layouts.app')] class extends Component {
             <!-- New Order -->
             <div class="flex flex-col items-center text-center group">
                 <a href="{{ route('customer.orders') }}" wire:navigate class="flex flex-col items-center gap-3 w-full">
-                    <div class="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-900/20 border-2 border-emerald-400 flex items-center justify-center group-hover:bg-emerald-100 group-hover:border-emerald-500 transition-colors">
-                        <svg class="w-7 h-7 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900/30 border-2 border-emerald-400 flex items-center justify-center group-hover:bg-emerald-200 group-hover:border-emerald-500 transition-all duration-300 group-hover:scale-105">
+                        <svg class="w-7 h-7 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15"/>
                         </svg>
                     </div>
-                    <span class="w-full py-2 px-3 text-sm font-medium text-white bg-emerald-600 rounded-lg group-hover:bg-emerald-700 transition-colors">
+                    <span class="w-full py-2.5 px-3 text-sm font-semibold text-white bg-emerald-600 rounded-lg group-hover:bg-emerald-700 transition-all duration-300 shadow-sm group-hover:shadow-md">
                         New Order
                     </span>
                 </a>
             </div>
 
-            <!-- Catalog (replaces standalone Measurements quick-action) -->
+            <!-- My Orders (replaces duplicate Catalog) -->
             <div class="flex flex-col items-center text-center group">
-                <a href="{{ route('customer.catalog') }}" wire:navigate class="flex flex-col items-center gap-3 w-full">
-                    <div class="w-16 h-16 rounded-full bg-purple-50 dark:bg-purple-900/20 border-2 border-purple-200 dark:border-purple-800 flex items-center justify-center group-hover:border-purple-400 group-hover:bg-purple-100 transition-colors">
-                        <svg class="w-7 h-7 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                <a href="{{ route('customer.orders') }}" wire:navigate class="flex flex-col items-center gap-3 w-full">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 dark:bg-purple-900/30 border-2 border-purple-300 dark:border-purple-700 flex items-center justify-center group-hover:border-purple-500 group-hover:bg-purple-200 dark:group-hover:bg-purple-900/50 transition-all duration-300 group-hover:scale-105">
+                        <svg class="w-7 h-7 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
                         </svg>
                     </div>
-                    <span class="w-full py-2 px-3 text-sm font-medium text-purple-600 bg-purple-50 dark:bg-purple-900/20 rounded-lg group-hover:bg-purple-100 dark:group-hover:bg-purple-900/30 transition-colors">
-                        Our Catalog
+                    <span class="w-full py-2.5 px-3 text-sm font-semibold text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/30 border border-purple-200 dark:border-purple-800 rounded-lg group-hover:bg-purple-200 dark:group-hover:bg-purple-900/50 group-hover:border-purple-400 transition-all duration-300">
+                        My Orders
                     </span>
                 </a>
             </div>
@@ -129,12 +129,12 @@ new #[Layout('components.layouts.app')] class extends Component {
             <!-- Appointments -->
             <div class="flex flex-col items-center text-center group">
                 <a href="{{ route('customer.appointments') }}" wire:navigate class="flex flex-col items-center gap-3 w-full">
-                    <div class="w-16 h-16 rounded-full bg-amber-50 dark:bg-amber-900/20 border-2 border-amber-200 dark:border-amber-800 flex items-center justify-center group-hover:border-amber-400 group-hover:bg-amber-100 transition-colors">
-                        <svg class="w-7 h-7 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div class="w-16 h-16 rounded-full bg-amber-100 dark:bg-amber-900/30 border-2 border-amber-300 dark:border-amber-700 flex items-center justify-center group-hover:border-amber-500 group-hover:bg-amber-200 dark:group-hover:bg-amber-900/50 transition-all duration-300 group-hover:scale-105">
+                        <svg class="w-7 h-7 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
                         </svg>
                     </div>
-                    <span class="w-full py-2 px-3 text-sm font-medium text-amber-600 bg-amber-50 dark:bg-amber-900/20 rounded-lg group-hover:bg-amber-100 dark:group-hover:bg-amber-900/30 transition-colors">
+                    <span class="w-full py-2.5 px-3 text-sm font-semibold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-lg group-hover:bg-amber-200 dark:group-hover:bg-amber-900/50 group-hover:border-amber-400 transition-all duration-300">
                         My Appointments
                     </span>
                 </a>
@@ -145,11 +145,14 @@ new #[Layout('components.layouts.app')] class extends Component {
     <!-- Recent Orders & Appointments -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Recent Orders -->
-        <div class="tc-card">
-            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white mb-4" style="font-family: 'Poppins';">Recent Orders</h2>
+        <div class="tc-card shadow-md border-zinc-200 dark:border-zinc-700">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-zinc-900 dark:text-white" style="font-family: 'Poppins';">Recent Orders</h2>
+                <x-text-link href="{{ route('customer.orders') }}">View All</x-text-link>
+            </div>
             <div class="space-y-3">
                 @forelse($recentOrders as $order)
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-cream-50 dark:bg-zinc-700/50">
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-zinc-50 dark:bg-zinc-700/50 border border-zinc-100 dark:border-zinc-600 hover:border-primary-200 dark:hover:border-primary-800 transition-colors">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
                                 <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
@@ -171,18 +174,21 @@ new #[Layout('components.layouts.app')] class extends Component {
         </div>
 
         <!-- Upcoming Appointments -->
-        <div class="tc-card">
-            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white mb-4" style="font-family: 'Poppins';">Upcoming Appointments</h2>
+        <div class="tc-card shadow-md border-zinc-200 dark:border-zinc-700">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-zinc-900 dark:text-white" style="font-family: 'Poppins';">Upcoming Appointments</h2>
+                <x-text-link href="{{ route('customer.appointments') }}">View All</x-text-link>
+            </div>
             <div class="space-y-3">
                 @forelse($upcomingAppointmentsList as $appt)
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-cream-50 dark:bg-zinc-700/50">
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-zinc-50 dark:bg-zinc-700/50 border border-zinc-100 dark:border-zinc-600 hover:border-primary-200 dark:hover:border-primary-800 transition-colors">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
                                 <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             </div>
                             <div>
                                 <p class="text-sm font-medium text-zinc-900 dark:text-white">{{ $appt->date->format('M d, Y') }}</p>
-                                <p class="text-xs text-zinc-500">{{ \Carbon\Carbon::parse($appt->time)->format('g:i A') }} · {{ ucfirst($appt->type) }}</p>
+                                <p class="text-xs text-zinc-500">{{ \Carbon\Carbon::parse($appt->time)->format('g:i A') }} · {{ ucwords(str_replace('_', ' ', $appt->type)) }}</p>
                             </div>
                         </div>
                         <span class="tc-badge tc-badge-{{ $appt->status }}">{{ ucfirst($appt->status) }}</span>
@@ -195,7 +201,7 @@ new #[Layout('components.layouts.app')] class extends Component {
     </div>
 
     <!-- Recent Activity -->
-    <div class="tc-card">
+    <div class="tc-card shadow-md border-zinc-200 dark:border-zinc-700">
         <h2 class="text-lg font-semibold text-zinc-900 dark:text-white mb-4" style="font-family: 'Poppins';">Recent Activity</h2>
         <div class="tc-timeline">
             @forelse($recentActivities as $activity)

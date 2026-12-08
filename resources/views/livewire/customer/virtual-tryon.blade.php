@@ -25,15 +25,28 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
                 
                 <!-- Anywear Widget Notice -->
-                <div class="mt-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 rounded-xl">
+                <div class="mt-4 p-4 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
                     <div class="flex items-start gap-3">
-                        <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                         </svg>
-                        <div>
-                            <h3 class="text-sm font-semibold text-blue-900 dark:text-blue-100">📸 Real-Time Camera Try-On</h3>
-                            <p class="text-xs text-blue-700 dark:text-blue-300 mt-1">Try any garment below OR upload your own design! Just hover over any image and click <strong>"Try On"</strong> to see it on yourself in live video.</p>
-                            <p class="text-xs text-blue-600 dark:text-blue-400 mt-2 italic">💡 Note: The Try-On button appears on hover. If you don't see it, the widget may still be loading or requires a page refresh.</p>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-semibold text-amber-900 dark:text-amber-100">⚙️ Widget Activation Required</h3>
+                            <p class="text-xs text-amber-700 dark:text-amber-300 mt-1">The Anywear widget needs domain registration to work. Until activated, use the Chrome Extension for testing:</p>
+                            <div class="mt-3 space-y-2">
+                                <a href="https://chromewebstore.google.com/detail/anywear-live-virtual-try/hijnklblgecbdlhjiofhlhjpndpifejh" 
+                                   target="_blank"
+                                   class="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                    Install Chrome Extension (Free)
+                                </a>
+                                <div class="text-xs text-amber-600 dark:text-amber-400">
+                                    <strong>To activate widget on site:</strong> Register at 
+                                    <a href="https://anywear.decart.ai/install" target="_blank" class="underline hover:text-amber-800">anywear.decart.ai/install</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

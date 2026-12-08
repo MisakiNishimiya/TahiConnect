@@ -212,6 +212,19 @@ new #[Layout('components.layouts.app')] class extends Component {
                         <p class="text-zinc-600 dark:text-zinc-400 mt-1">Upload your photo & see how garments look on you</p>
                     </div>
                 </div>
+                
+                <!-- Anywear Widget Notice -->
+                <div class="mt-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 rounded-xl">
+                    <div class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-sm font-semibold text-blue-900 dark:text-blue-100">📸 Real-Time Camera Try-On Available!</h3>
+                            <p class="text-xs text-blue-700 dark:text-blue-300 mt-1">Look for the <strong>"Try On"</strong> button on garment images to open your camera and see clothes on you in real-time video. No photo upload needed!</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -366,8 +379,63 @@ new #[Layout('components.layouts.app')] class extends Component {
             </div>
         </div>
     @endif
+    
+    <!-- Sample Garments for Anywear Widget -->
+    <div class="tc-card">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-4" style="font-family: 'Poppins';">📸 Try These On Live</h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-6">Hover over any garment and click the "Try On" button to see it on you in real-time using your camera!</p>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Sample garment 1 -->
+            <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 hover:shadow-lg transition-all">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=600&fit=crop" 
+                     alt="White T-Shirt" 
+                     class="w-full h-full object-cover"
+                     data-anywear-product>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+                    <p class="text-white text-sm font-medium">White T-Shirt</p>
+                </div>
+            </div>
+            
+            <!-- Sample garment 2 -->
+            <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 hover:shadow-lg transition-all">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=600&fit=crop" 
+                     alt="Blue Denim Jacket" 
+                     class="w-full h-full object-cover"
+                     data-anywear-product>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+                    <p class="text-white text-sm font-medium">Denim Jacket</p>
+                </div>
+            </div>
+            
+            <!-- Sample garment 3 -->
+            <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 hover:shadow-lg transition-all">
+                <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&h=600&fit=crop" 
+                     alt="Black Hoodie" 
+                     class="w-full h-full object-cover"
+                     data-anywear-product>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+                    <p class="text-white text-sm font-medium">Black Hoodie</p>
+                </div>
+            </div>
+            
+            <!-- Sample garment 4 -->
+            <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 hover:shadow-lg transition-all">
+                <img src="https://images.unsplash.com/photo-1594938291221-94f18cbb5660?w=400&h=600&fit=crop" 
+                     alt="Red Dress Shirt" 
+                     class="w-full h-full object-cover"
+                     data-anywear-product>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+                    <p class="text-white text-sm font-medium">Dress Shirt</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     @if (session()->has('message'))
         <x-notification-toast type="success" title="Success!" message="{{ session('message') }}" :dismissible="true" />
     @endif
 </div>
+
+<!-- Anywear Virtual Try-On Widget -->
+<script src="https://anywear.decart.ai/widget/latest/anywear.js?domain={{ parse_url(config('app.url'), PHP_URL_HOST) }}" async></script>

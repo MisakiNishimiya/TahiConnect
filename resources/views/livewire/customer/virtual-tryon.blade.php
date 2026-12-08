@@ -32,8 +32,24 @@ new #[Layout('components.layouts.app')] class extends Component {
                         </svg>
                         <div>
                             <h3 class="text-sm font-semibold text-blue-900 dark:text-blue-100">📸 Real-Time Camera Try-On</h3>
-                            <p class="text-xs text-blue-700 dark:text-blue-300 mt-1">Hover over any garment below and click the <strong>"Try On"</strong> button to open your camera. You'll see the clothing on yourself in live video - move around and see how it looks!</p>
+                            <p class="text-xs text-blue-700 dark:text-blue-300 mt-1">Try any garment below OR upload your own design! Just hover over any image and click <strong>"Try On"</strong> to see it on yourself in live video.</p>
                         </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="mt-4 grid grid-cols-3 gap-3">
+                    <div class="text-center p-3 bg-white/50 dark:bg-zinc-800/50 rounded-lg">
+                        <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">∞</div>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Unlimited Tries</p>
+                    </div>
+                    <div class="text-center p-3 bg-white/50 dark:bg-zinc-800/50 rounded-lg">
+                        <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">0s</div>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Wait Time</p>
+                    </div>
+                    <div class="text-center p-3 bg-white/50 dark:bg-zinc-800/50 rounded-lg">
+                        <div class="text-2xl font-bold text-purple-600 dark:text-purple-400">HD</div>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Quality</p>
                     </div>
                 </div>
             </div>
@@ -124,7 +140,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         </div>
 
         <div class="relative group">
-            <label for="garment-upload" class="block border-2 border-dashed border-emerald-300 dark:border-emerald-700 rounded-2xl p-8 text-center cursor-pointer transition-all hover:border-emerald-400 dark:hover:border-emerald-500 hover:bg-emerald-100/50 dark:hover:bg-emerald-900/30 bg-white dark:bg-zinc-800">
+            <label for="garment-upload" id="upload-label" class="block border-2 border-dashed border-emerald-300 dark:border-emerald-700 rounded-2xl p-8 text-center cursor-pointer transition-all hover:border-emerald-400 dark:hover:border-emerald-500 hover:bg-emerald-100/50 dark:hover:bg-emerald-900/30 bg-white dark:bg-zinc-800">
                 <input type="file" id="garment-upload" accept="image/*" class="hidden" onchange="handleGarmentUpload(event)">
                 <div class="space-y-3">
                     <svg class="w-16 h-16 mx-auto text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -137,6 +153,34 @@ new #[Layout('components.layouts.app')] class extends Component {
                     <p class="text-xs text-zinc-400 dark:text-zinc-500">PNG, JPG, WEBP up to 10MB</p>
                 </div>
             </label>
+        </div>
+
+        <!-- Upload Tips -->
+        <div class="mt-4 p-4 bg-white/50 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-white mb-2 flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Tips for Best Results
+            </h3>
+            <ul class="space-y-1 text-xs text-zinc-600 dark:text-zinc-400">
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-500 mt-0.5">•</span>
+                    <span>Use clear, well-lit photos of the garment</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-500 mt-0.5">•</span>
+                    <span>Front-facing view works best (like a product photo)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-500 mt-0.5">•</span>
+                    <span>Simple backgrounds give better results</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-500 mt-0.5">•</span>
+                    <span>Works with shirts, jackets, dresses, hoodies, and more!</span>
+                </li>
+            </ul>
         </div>
 
         <!-- Uploaded Garment Preview -->
@@ -164,7 +208,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-4" style="font-family: 'Poppins';">Try These On</h2>
         <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-6">Hover over any garment to reveal the "Try On" button</p>
         
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             <!-- Sample garment 1 -->
             <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border-2 border-zinc-200 dark:border-zinc-700 hover:border-primary-400 dark:hover:border-primary-500 hover:shadow-xl transition-all cursor-pointer">
                 <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=600&fit=crop" 
@@ -212,6 +256,54 @@ new #[Layout('components.layouts.app')] class extends Component {
                     <p class="text-white/80 text-xs mt-1">Slim fit, formal style</p>
                 </div>
             </div>
+            
+            <!-- Sample garment 5 -->
+            <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border-2 border-zinc-200 dark:border-zinc-700 hover:border-primary-400 dark:hover:border-primary-500 hover:shadow-xl transition-all cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=600&fit=crop" 
+                     alt="Gray Sweater" 
+                     class="w-full h-full object-cover"
+                     data-anywear-product>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                    <p class="text-white text-sm font-semibold">Gray Sweater</p>
+                    <p class="text-white/80 text-xs mt-1">Cozy knit, relaxed fit</p>
+                </div>
+            </div>
+            
+            <!-- Sample garment 6 -->
+            <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border-2 border-zinc-200 dark:border-zinc-700 hover:border-primary-400 dark:hover:border-primary-500 hover:shadow-xl transition-all cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=600&fit=crop" 
+                     alt="Striped Polo" 
+                     class="w-full h-full object-cover"
+                     data-anywear-product>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                    <p class="text-white text-sm font-semibold">Striped Polo</p>
+                    <p class="text-white/80 text-xs mt-1">Smart casual, classic stripes</p>
+                </div>
+            </div>
+            
+            <!-- Sample garment 7 -->
+            <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border-2 border-zinc-200 dark:border-zinc-700 hover:border-primary-400 dark:hover:border-primary-500 hover:shadow-xl transition-all cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?w=400&h=600&fit=crop" 
+                     alt="Leather Jacket" 
+                     class="w-full h-full object-cover"
+                     data-anywear-product>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                    <p class="text-white text-sm font-semibold">Leather Jacket</p>
+                    <p class="text-white/80 text-xs mt-1">Premium, edgy style</p>
+                </div>
+            </div>
+            
+            <!-- Sample garment 8 -->
+            <div class="group relative aspect-[3/4] rounded-xl overflow-hidden border-2 border-zinc-200 dark:border-zinc-700 hover:border-primary-400 dark:hover:border-primary-500 hover:shadow-xl transition-all cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=600&fit=crop" 
+                     alt="White Button-Up" 
+                     class="w-full h-full object-cover"
+                     data-anywear-product>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                    <p class="text-white text-sm font-semibold">White Button-Up</p>
+                    <p class="text-white/80 text-xs mt-1">Crisp, professional</p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -255,20 +347,71 @@ new #[Layout('components.layouts.app')] class extends Component {
 
 <!-- Custom Garment Upload Handler -->
 <script>
+// Drag and drop support
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadLabel = document.getElementById('upload-label');
+    if (!uploadLabel) return;
+    
+    // Prevent default drag behaviors
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        uploadLabel.addEventListener(eventName, preventDefaults, false);
+        document.body.addEventListener(eventName, preventDefaults, false);
+    });
+    
+    // Highlight drop area
+    ['dragenter', 'dragover'].forEach(eventName => {
+        uploadLabel.addEventListener(eventName, highlight, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName => {
+        uploadLabel.addEventListener(eventName, unhighlight, false);
+    });
+    
+    // Handle dropped files
+    uploadLabel.addEventListener('drop', handleDrop, false);
+    
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    
+    function highlight(e) {
+        uploadLabel.classList.add('border-emerald-500', 'bg-emerald-100/70', 'dark:bg-emerald-900/50');
+    }
+    
+    function unhighlight(e) {
+        uploadLabel.classList.remove('border-emerald-500', 'bg-emerald-100/70', 'dark:bg-emerald-900/50');
+    }
+    
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        
+        if (files.length > 0) {
+            const input = document.getElementById('garment-upload');
+            input.files = files;
+            handleGarmentUpload({ target: input });
+        }
+    }
+});
+
 function handleGarmentUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
     
     // Validate file
     if (!file.type.startsWith('image/')) {
-        alert('Please upload an image file');
+        showNotification('Please upload an image file', 'error');
         return;
     }
     
     if (file.size > 10 * 1024 * 1024) {
-        alert('File size must be less than 10MB');
+        showNotification('File size must be less than 10MB', 'error');
         return;
     }
+    
+    // Show loading state
+    showNotification('Processing your garment...', 'info');
     
     // Create preview
     const reader = new FileReader();
@@ -279,9 +422,19 @@ function handleGarmentUpload(event) {
         preview.src = e.target.result;
         container.classList.remove('hidden');
         
+        // Success notification
+        showNotification('✓ Garment uploaded! Hover to try it on', 'success');
+        
         // Scroll to preview
-        container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setTimeout(() => {
+            container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
     };
+    
+    reader.onerror = function() {
+        showNotification('Failed to load image. Please try again.', 'error');
+    };
+    
     reader.readAsDataURL(file);
 }
 
@@ -293,5 +446,40 @@ function removeUploadedGarment() {
     container.classList.add('hidden');
     preview.src = '';
     input.value = '';
+    
+    showNotification('Garment removed', 'info');
+}
+
+function showNotification(message, type = 'info') {
+    // Remove existing notifications
+    const existing = document.querySelectorAll('.upload-notification');
+    existing.forEach(el => el.remove());
+    
+    // Create notification
+    const notification = document.createElement('div');
+    notification.className = 'upload-notification fixed top-4 right-4 z-50 px-4 py-3 rounded-lg shadow-lg transition-all transform translate-x-0';
+    
+    // Style based on type
+    const styles = {
+        success: 'bg-emerald-500 text-white',
+        error: 'bg-red-500 text-white',
+        info: 'bg-blue-500 text-white'
+    };
+    
+    notification.className += ' ' + styles[type];
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 10);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+        notification.style.transform = 'translateX(400px)';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
 }
 </script>

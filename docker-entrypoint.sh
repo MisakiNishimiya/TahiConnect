@@ -72,6 +72,13 @@ echo "Clearing caches..."
 php artisan config:clear
 php artisan cache:clear  
 php artisan view:clear
+php artisan route:clear
+
+# Optimize for production
+echo "Optimizing for production..."
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
 
 echo "=== Database ready ==="
 echo "Database location: /var/www/html/database/database.sqlite"

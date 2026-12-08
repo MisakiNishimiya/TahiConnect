@@ -217,28 +217,43 @@ new #[Layout('components.layouts.app')] class extends Component {
                         </div>
 
                         <!-- Right: Status & Actions -->
-                        <div class="flex flex-col gap-2 items-end shrink-0">
-                            <span class="tc-badge tc-badge-{{ $appt->status }}">
-                                {{ ucfirst($appt->status) }}
-                            </span>
-                            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 w-full sm:w-auto">
+                        <div class="flex flex-col gap-3 items-end shrink-0 min-w-[200px]">
+                            <!-- Status Indicator (Clean Text Style) -->
+                            <div class="flex items-center gap-2">
+                                @php
+                                    $statusColors = [
+                                        'pending' => ['dot' => 'bg-amber-500', 'text' => 'text-amber-700 dark:text-amber-600'],
+                                        'confirmed' => ['dot' => 'bg-blue-500', 'text' => 'text-blue-700 dark:text-blue-600'],
+                                        'completed' => ['dot' => 'bg-emerald-500', 'text' => 'text-emerald-700 dark:text-emerald-600'],
+                                        'cancelled' => ['dot' => 'bg-red-500', 'text' => 'text-red-700 dark:text-red-600'],
+                                    ];
+                                    $colors = $statusColors[$appt->status] ?? ['dot' => 'bg-zinc-500', 'text' => 'text-zinc-700 dark:text-zinc-600'];
+                                @endphp
+                                <div class="w-2 h-2 rounded-full {{ $colors['dot'] }}"></div>
+                                <span class="text-sm font-medium {{ $colors['text'] }}">{{ ucfirst($appt->status) }}</span>
+                            </div>
+                            
+                            <!-- Action Buttons (Horizontal Row) -->
+                            <div class="grid grid-cols-2 gap-3 w-full">
                                 @if($appt->status !== 'cancelled')
+                                    <!-- Cancel Button (Secondary) -->
                                     <button 
                                         wire:click="confirmCancel({{ $appt->id }})"
-                                        class="px-4 py-2 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors click-feedback flex items-center justify-center gap-2 whitespace-nowrap"
+                                        class="px-4 py-2.5 text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-all duration-200 click-feedback flex items-center justify-center gap-2"
                                     >
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                                         </svg>
-                                        Cancel
+                                        <span>Cancel</span>
                                     </button>
                                 @endif
                                 
-                                <button class="px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors click-feedback flex items-center justify-center gap-2 whitespace-nowrap">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                <!-- Reschedule Button (Primary) -->
+                                <button class="px-4 py-2.5 text-sm font-medium text-white bg-[#1E463B] rounded-lg hover:bg-[#163528] transition-all duration-200 click-feedback flex items-center justify-center gap-2 shadow-sm {{ $appt->status === 'cancelled' ? 'col-span-2' : '' }}">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                     </svg>
-                                    Reschedule
+                                    <span>Reschedule</span>
                                 </button>
                             </div>
                         </div>

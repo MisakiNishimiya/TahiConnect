@@ -68,7 +68,7 @@ new #[Layout('components.layouts.app')] class extends Component {
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h1 class="text-3xl font-bold text-primary-600 dark:text-primary-400" style="font-family: 'Poppins';">My Appointments</h1>
-            <p class="text-zinc-500 mt-1">Manage your fittings, consultations, and measurements sessions.</p>
+            <p class="text-zinc-500 mt-1">Manage your fittings, consultations, and measurement sessions.</p>
         </div>
         <div class="flex gap-3">
             <button 
@@ -98,7 +98,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         <div class="flex border-b border-zinc-100 dark:border-zinc-700">
             <button 
                 wire:click="$set('activeTab', 'upcoming')"
-                class="flex-1 px-6 py-4 text-sm font-medium transition-all duration-300 relative {{ $activeTab === 'upcoming' ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }}"
+                class="flex-1 px-6 py-4 text-sm font-medium transition-all duration-300 relative {{ $activeTab === 'upcoming' ? 'text-primary-600 dark:text-primary-400 bg-white dark:bg-zinc-800' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }}"
             >
                 <span class="flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -116,7 +116,7 @@ new #[Layout('components.layouts.app')] class extends Component {
             
             <button 
                 wire:click="$set('activeTab', 'past')"
-                class="flex-1 px-6 py-4 text-sm font-medium transition-all duration-300 relative {{ $activeTab === 'past' ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }}"
+                class="flex-1 px-6 py-4 text-sm font-medium transition-all duration-300 relative {{ $activeTab === 'past' ? 'text-primary-600 dark:text-primary-400 bg-white dark:bg-zinc-800' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50' }}"
             >
                 <span class="flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -158,16 +158,14 @@ new #[Layout('components.layouts.app')] class extends Component {
 
                             <!-- Appointment Details -->
                             <div class="flex-1 min-w-0">
-                                <div class="flex items-start justify-between mb-2">
+                                <div class="mb-2">
                                     <h3 class="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors" style="font-family: 'Poppins';">
-                                        {{ $appt->shop?->name ?? 'Unknown Shop' }}
+                                        {{ $appt->type_label }}
                                     </h3>
-                                    <span class="tc-badge tc-badge-{{ $appt->status }} ml-2 shrink-0">
-                                        {{ ucfirst($appt->status) }}
-                                    </span>
+                                    <p class="text-sm text-zinc-500 mt-0.5">{{ $appt->shop?->name ?? 'Unknown Shop' }}</p>
                                 </div>
                                 
-                                <!-- DateTime & Type -->
+                                <!-- DateTime -->
                                 <div class="space-y-2 mb-3">
                                     <div class="flex items-center gap-2 text-sm">
                                         <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -183,14 +181,6 @@ new #[Layout('components.layouts.app')] class extends Component {
                                         </svg>
                                         <span class="font-medium text-zinc-700 dark:text-zinc-300">
                                             {{ \Carbon\Carbon::parse($appt->time)->format('g:i A') }}
-                                        </span>
-                                    </div>
-                                    <div class="flex items-center gap-2 text-sm">
-                                        <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v11a2 2 0 002 2h2m0-13h10a2 2 0 012 2v11a2 2 0 01-2 2H9m0-13v13"/>
-                                        </svg>
-                                        <span class="text-zinc-600 dark:text-zinc-400">
-                                            {{ $appt->type_label }}
                                         </span>
                                     </div>
                                 </div>
@@ -227,25 +217,30 @@ new #[Layout('components.layouts.app')] class extends Component {
                         </div>
 
                         <!-- Actions -->
-                        <div class="flex flex-col sm:flex-row lg:flex-col gap-2 sm:self-start lg:self-center">
-                            @if($appt->status !== 'cancelled')
-                                <button 
-                                    wire:click="confirmCancel({{ $appt->id }})"
-                                    class="px-4 py-2 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors click-feedback flex items-center justify-center gap-2"
-                                >
+                        <div class="flex flex-col gap-2 items-end">
+                            <span class="tc-badge tc-badge-{{ $appt->status }}">
+                                {{ ucfirst($appt->status) }}
+                            </span>
+                            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 w-full sm:w-auto">
+                                @if($appt->status !== 'cancelled')
+                                    <button 
+                                        wire:click="confirmCancel({{ $appt->id }})"
+                                        class="px-4 py-2 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors click-feedback flex items-center justify-center gap-2"
+                                    >
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                        </svg>
+                                        Cancel
+                                    </button>
+                                @endif
+                                
+                                <button class="px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors click-feedback flex items-center justify-center gap-2">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                     </svg>
-                                    Cancel
+                                    Reschedule
                                 </button>
-                            @endif
-                            
-                            <button class="px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors click-feedback flex items-center justify-center gap-2">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                                Reschedule
-                            </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -331,12 +326,14 @@ new #[Layout('components.layouts.app')] class extends Component {
         </div>
     @endif
 
-    <!-- Floating Action Button -->
-    <x-floating-action-button 
-        icon="plus" 
-        tooltip="Book New Appointment"
-        onclick="window.location.href='{{ route('customer.book') }}'"
-    />
+    <!-- Floating Action Button (Mobile Only) -->
+    <div class="lg:hidden">
+        <x-floating-action-button 
+            icon="plus" 
+            tooltip="Book New Appointment"
+            onclick="window.location.href='{{ route('customer.book') }}'"
+        />
+    </div>
 
     <!-- Cancel Confirmation Modal -->
     @if($showCancelModal && $appointmentToCancel)

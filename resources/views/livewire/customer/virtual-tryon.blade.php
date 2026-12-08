@@ -42,14 +42,30 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     <!-- How It Works -->
     <div class="tc-card">
-        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-4" style="font-family: 'Poppins';">How It Works</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-4" style="font-family: 'Poppins';">Two Ways to Try On</h2>
+        
+        <!-- Tabs -->
+        <div class="flex gap-2 mb-6 border-b border-zinc-200 dark:border-zinc-700" x-data="{ tab: 'sample' }">
+            <button @click="tab = 'sample'" 
+                    :class="tab === 'sample' ? 'border-primary-500 text-primary-600 dark:text-primary-400' : 'border-transparent text-zinc-600 dark:text-zinc-400'"
+                    class="px-4 py-2 font-semibold border-b-2 transition-colors">
+                📸 Use Sample Garments
+            </button>
+            <button @click="tab = 'upload'" 
+                    :class="tab === 'upload' ? 'border-primary-500 text-primary-600 dark:text-primary-400' : 'border-transparent text-zinc-600 dark:text-zinc-400'"
+                    class="px-4 py-2 font-semibold border-b-2 transition-colors">
+                📤 Upload Your Own
+            </button>
+        </div>
+
+        <!-- Sample Garments Instructions -->
+        <div x-show="tab === 'sample'" x-transition class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="text-center">
                 <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
                     <span class="text-xl font-bold text-primary-600 dark:text-primary-400">1</span>
                 </div>
                 <h3 class="font-semibold text-zinc-900 dark:text-white mb-2">Hover & Click</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">Hover over any garment image and click the "Try On" button that appears</p>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Hover over any sample garment and click the "Try On" button</p>
             </div>
             <div class="text-center">
                 <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
@@ -64,6 +80,81 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
                 <h3 class="font-semibold text-zinc-900 dark:text-white mb-2">See Yourself!</h3>
                 <p class="text-sm text-zinc-600 dark:text-zinc-400">Watch yourself wearing the garment in real-time as you move</p>
+            </div>
+        </div>
+
+        <!-- Upload Your Own Instructions -->
+        <div x-show="tab === 'upload'" x-transition class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
+                    <span class="text-xl font-bold text-emerald-600 dark:text-emerald-400">1</span>
+                </div>
+                <h3 class="font-semibold text-zinc-900 dark:text-white mb-2">Upload Garment</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Use the upload box below to add your own garment image</p>
+            </div>
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
+                    <span class="text-xl font-bold text-emerald-600 dark:text-emerald-400">2</span>
+                </div>
+                <h3 class="font-semibold text-zinc-900 dark:text-white mb-2">Click Try On</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Your uploaded image will appear with a "Try On" button</p>
+            </div>
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
+                    <span class="text-xl font-bold text-emerald-600 dark:text-emerald-400">3</span>
+                </div>
+                <h3 class="font-semibold text-zinc-900 dark:text-white mb-2">See Your Design!</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">View your custom garment on yourself in real-time</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Your Own Garment -->
+    <div class="tc-card bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 border-2 border-emerald-200 dark:border-emerald-800">
+        <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-2" style="font-family: 'Poppins';">Upload Your Own Garment</h2>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">Have a specific design? Upload your garment image and try it on instantly!</p>
+            </div>
+        </div>
+
+        <div class="relative group">
+            <label for="garment-upload" class="block border-2 border-dashed border-emerald-300 dark:border-emerald-700 rounded-2xl p-8 text-center cursor-pointer transition-all hover:border-emerald-400 dark:hover:border-emerald-500 hover:bg-emerald-100/50 dark:hover:bg-emerald-900/30 bg-white dark:bg-zinc-800">
+                <input type="file" id="garment-upload" accept="image/*" class="hidden" onchange="handleGarmentUpload(event)">
+                <div class="space-y-3">
+                    <svg class="w-16 h-16 mx-auto text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <div>
+                        <p class="text-lg font-semibold text-zinc-900 dark:text-white">Click to upload garment image</p>
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">or drag and drop here</p>
+                    </div>
+                    <p class="text-xs text-zinc-400 dark:text-zinc-500">PNG, JPG, WEBP up to 10MB</p>
+                </div>
+            </label>
+        </div>
+
+        <!-- Uploaded Garment Preview -->
+        <div id="uploaded-garment-container" class="mt-6 hidden">
+            <p class="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-3">Your Uploaded Garment:</p>
+            <div class="relative aspect-[3/4] max-w-xs rounded-xl overflow-hidden border-2 border-emerald-400 dark:border-emerald-500 hover:shadow-xl transition-all">
+                <img id="uploaded-garment-preview" src="" alt="Your garment" class="w-full h-full object-cover" data-anywear-product>
+                <div class="absolute top-2 right-2">
+                    <button onclick="removeUploadedGarment()" class="bg-red-500 hover:bg-red-600 text-white rounded-full p-2 shadow-lg transition-colors">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                    <p class="text-white text-sm font-semibold">Your Custom Design</p>
+                    <p class="text-white/80 text-xs mt-1">Hover to try on!</p>
+                </div>
             </div>
         </div>
     </div>
@@ -161,3 +252,46 @@ new #[Layout('components.layouts.app')] class extends Component {
 
 <!-- Anywear Virtual Try-On Widget -->
 <script src="https://anywear.decart.ai/widget/latest/anywear.js?domain={{ parse_url(config('app.url'), PHP_URL_HOST) }}" async></script>
+
+<!-- Custom Garment Upload Handler -->
+<script>
+function handleGarmentUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    // Validate file
+    if (!file.type.startsWith('image/')) {
+        alert('Please upload an image file');
+        return;
+    }
+    
+    if (file.size > 10 * 1024 * 1024) {
+        alert('File size must be less than 10MB');
+        return;
+    }
+    
+    // Create preview
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const preview = document.getElementById('uploaded-garment-preview');
+        const container = document.getElementById('uploaded-garment-container');
+        
+        preview.src = e.target.result;
+        container.classList.remove('hidden');
+        
+        // Scroll to preview
+        container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    reader.readAsDataURL(file);
+}
+
+function removeUploadedGarment() {
+    const container = document.getElementById('uploaded-garment-container');
+    const preview = document.getElementById('uploaded-garment-preview');
+    const input = document.getElementById('garment-upload');
+    
+    container.classList.add('hidden');
+    preview.src = '';
+    input.value = '';
+}
+</script>
